@@ -1,0 +1,119 @@
+---
+const { title } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f0ff;
+      }
+
+      /* NAV */
+      nav {
+        background: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 20px;
+        margin: 20px;
+      }
+
+      .logo {
+        font-weight: bold;
+      }
+
+      .menu {
+        display: flex;
+        gap: 30px;
+      }
+
+      .menu a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+      }
+
+      .menu a:hover {
+        color: purple;
+      }
+
+      /* CONTENEDOR */
+      .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+      }
+
+.bloque img {
+  display: inline-block;
+  vertical-align: middle;
+  width: 300px;
+  border-radius: 20px;
+}
+
+.texto {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 500px;
+  margin-left: 30px;
+}
+
+      /* BOTÓN */
+      .btn {
+        background: black;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+      }
+
+      /* CARD */
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 15px;
+      }
+      .imagenes {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.imagenes img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+    </style>
+  </head>
+
+  <body>
+
+    <nav>
+      <div class="logo">Mi Portfolio</div>
+
+      <div class="menu">
+        <a href="/">Inicio</a>
+        <a href="/sobre-mi">Sobre mí</a>
+        <a href="/proyectos">Proyectos</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <slot />
+    </div>
+
+  </body>
+</html>

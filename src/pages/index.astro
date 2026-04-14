@@ -1,17 +1,18 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Inicio">
+
+  <div class="bloque">
+    <img src="/delfi.jpg" width="300" />
+
+    <div>
+      <h1>Hola, soy Delfina Belardinelli</h1>
+      <p>Soy diseñadora gráfica y actualmente estudiante de DAM. Te dejo mi portfolio para que me conozcas un poquito más.</p>
+
+      <a class="btn" href="/proyectos">Ver mis proyectos</a>
+    </div>
+  </div>
+
+</BaseLayout>
