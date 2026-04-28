@@ -1,34 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const proyectos = [
-  {
-    nombre: "Rediseño logo",
-    descripcion: "Logotipo para Bodegas Molina",
-  },
-  {
-    nombre: "App de viajes",
-    descripcion: "Prototipo de aplicación para Viaja Wäy",
-  }
-];
+let proyectos = [];
+
+try {
+  const response = await fetch(
+    'http://localhost/urbangym/wp-json/wp/v2/posts?_embed'
+  );
+
+  proyectos = await response.json();
+} catch (error) {
+  console.log("WordPress apagado o error");
+}
 ---
 
 <BaseLayout title="Proyectos">
 
   <h1>Mis proyectos</h1>
 
-  {proyectos.map(p => {
-    return (
-      <div class="card">
-        <h2>{p.nombre}</h2>
-        <p>{p.descripcion}</p>
+  {
+    proyectos.length === 0 ? (
+      <p>No hay proyectos disponibles ahora mismo.</p>
+    ) : (
+      proyectos.map((p) => {
+        const imagen =
+          p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
-        <div class="imagenes">
-          <img src={p.img1} />
-          <img src={p.img2} />
-        </div>
-      </div>
-    );
-  })}
+        return (
+          <div class="card">
+
+            {imagen && (
+              <img src={imagen} alt={p.title.rendered} />
+            )}
+
+            <h2 set:html={p.title.rendered} />
+            <p set:html={p.excerpt.rendered} />
+
+          </div>
+        );
+      })
+    )
+  }
 
 </BaseLayout>

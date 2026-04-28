@@ -1,0 +1,125 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f0ff;
+}
+
+/* =========================
+   NAV
+========================= */
+
+nav {
+  background: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.logo {
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  color: purple;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* =========================
+   HERO (HOME)
+========================= */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero img {
+  width: 300px;
+  border-radius: 20px;
+}
+
+/* =========================
+   BOTÓN
+========================= */
+
+.btn {
+  background: black;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* =========================
+   CARDS (PROYECTOS)
+========================= */
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e7ddff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+}
+.card h2 {
+  margin: 0;
+}
+
+.card p {
+  margin: 0;
+}
+img {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  border-radius: 15px;
+  display: block;
+}
+/* =========================
+   IMÁGENES EN PROYECTOS
+========================= */
+
+.imagenes {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.imagenes img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}

@@ -1,5 +1,6 @@
 ---
 const { title } = Astro.props;
+import "../styles/global.css";
 ---
 
 <html lang="es">
@@ -24,6 +25,12 @@ const { title } = Astro.props;
         border-radius: 20px;
         margin: 20px;
       }
+
+      .hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
 
       .logo {
         font-weight: bold;
@@ -77,12 +84,14 @@ const { title } = Astro.props;
       }
 
       /* CARD */
-      .card {
-        background: white;
-        padding: 20px;
-        border-radius: 15px;
-        margin-top: 15px;
-      }
+     .card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border: 2px solid #e7ddff;
+}
       .imagenes {
   display: flex;
   gap: 10px;
